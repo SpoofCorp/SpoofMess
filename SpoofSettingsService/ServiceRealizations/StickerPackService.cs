@@ -27,6 +27,18 @@ public class StickerPackService(
     private readonly IAttachmentAccessTokenService _attachmentAccessTokenService = attachmentAccessTokenService;
     private readonly IFileTokenService _fileTokenService = fileTokenService;
 
+    public async Task<Result> Any(long id)
+    {
+        try
+        {
+            return await _stickerPackRepository.AnyAsyncById(id) ? Result.OkResult() : Result.ErrorResult("Not such");
+        }
+        catch (Exception ex)
+        {
+            return Result.From(ex);
+        }
+    }
+
     public async Task<Result<StickerPackDTO>> CreateStickerPackAsync(CreateStickerPackRequest request, Guid userId)
     {
         try

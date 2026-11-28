@@ -14,5 +14,6 @@ public interface IUserService
     public Task<Result<UserDTO>> GetInfo(string login, Guid requesterId);
     public Task<Result> Create(CreateUser createUser);
     public Task<Result<User>> Get(Guid id);
+    public Task<Result> Any(Guid id);
 
 }

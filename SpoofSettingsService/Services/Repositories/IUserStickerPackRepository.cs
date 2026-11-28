@@ -6,5 +6,5 @@ namespace SpoofSettingsService.Services.Repositories;
 
 public interface IUserStickerPackRepository : IDoubleIdentifiedRepository<UserStickerPack, Guid, long>
 {
-    public Task<IEnumerable<UserStickerPackDTO>> GetUserStickerPacks(Guid userId);
+    public Task<IEnumerable<UserStickerPackDTO>> GetUserStickerPacks(Guid userId, DateTime? since = null);
 }

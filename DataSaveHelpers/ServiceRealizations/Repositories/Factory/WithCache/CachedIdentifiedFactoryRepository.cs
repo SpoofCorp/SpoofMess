@@ -16,6 +16,23 @@ public class CachedIdentifiedFactoryRepository<T, TKey, TDbContext>(
         ), IIdentifiedRepository<T, TKey> where T : IdentifiedEntity<TKey>
     where TDbContext : DbContext
 {
+    public async Task<bool> AnyAsyncById(TKey id)
+    {
+        try
+        {
+            if(await _cache.Get<T>(GetKey(id)) is null)
+            {
+                await using DbContext context = await _factory.CreateDbContextAsync();
+                return await context.Set<T>().AnyAsync(x => x.Id!.Equals(id));
+            }
+            return true;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("DataBase error", ex);
+        }
+    }
+
     public virtual async Task<T?> GetByIdAsync(TKey id)
     {
         try

@@ -15,6 +15,19 @@ public class CachedIdentifiedRepository<T, TKey>(
         processQueueTasks
     ), IIdentifiedRepository<T, TKey> where T : IdentifiedEntity<TKey>
 {
+    public async Task<bool> AnyAsyncById(TKey id)
+    {
+        try
+        {
+            T? entity = await _cache.Get<T>(GetKey(id));
+            return entity is not null || await _set.AnyAsync(x => x.Id!.Equals(id));
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("DataBase error", ex);
+        }
+    }
+
     public async Task<T?> GetByIdAsync(TKey id)
     {
         try

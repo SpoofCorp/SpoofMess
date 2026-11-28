@@ -53,6 +53,9 @@ public record class Result(
     public static Result ErrorResult(string error, int statusCode = 500) =>
         GetResult(success: false, error: error, statusCode: statusCode);
 
+    public static Result From(Exception ex) =>
+        GetResult(success: false, error: ex.Message, statusCode: 500);
+
     public static Result From<T>(Result<T> result) =>
         GetResult(result, result.Message, result.Error, result.StatusCode);
 

@@ -6,5 +6,7 @@ public interface IIdentifiedRepository<T, TKey> : IBaseRepository<T> where T : I
 {
     public Task<T?> GetByIdAsync(TKey id);
 
+    public Task<bool> AnyAsyncById(TKey id);
+
     public Task<bool> DeleteById(TKey id);
 }

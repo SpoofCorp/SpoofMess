@@ -26,13 +26,13 @@ public class UserStickerPackRepository(
     private readonly Hasher _hasher = hasher;
     private readonly IAttachmentAccessTokenService _attachmentAccessTokenService = attachmentAccessTokenService;
 
-    public async Task<IEnumerable<UserStickerPackDTO>> GetUserStickerPacks(Guid userId)
+    public async Task<IEnumerable<UserStickerPackDTO>> GetUserStickerPacks(Guid userId, DateTime? since = null)
     {
         try
         {
             IEnumerable<UserStickerPackDTO>? entity = await _cache.Get<IEnumerable<UserStickerPackDTO>>($"userStickerPack:{userId}");
             await using DbContext context = await _factory.CreateDbContextAsync();
-            entity = await context.Set<UserStickerPack>().Where(x => x.Key1 == userId).Select(x => new UserStickerPackDTO(
+            entity = await context.Set<UserStickerPack>().Where(x => x.Key1 == userId && (since == null || since < x.LastModified)).Select(x => new UserStickerPackDTO(
                     new(
                         x.StickerPack.Preview.Set(
                             x.StickerPack.OriginalFileName,
@@ -42,7 +42,7 @@ public class UserStickerPackRepository(
                         x.StickerPack.Key,
                         x.StickerPack.Title,
                         x.StickerPack.Author.Login,
-                        x.StickerPack.Stickers.Select(x => x.Set())
+                        null
                     ),
                     x.Position
                 )

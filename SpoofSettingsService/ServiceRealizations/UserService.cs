@@ -139,4 +139,17 @@ public class UserService(
             return Result.ErrorResult("Database error");
         }
     }
+
+    public async Task<Result> Any(Guid id)
+    {
+        try
+        {
+            return await _userRepository.AnyAsyncById(id) ? Result.OkResult() : Result.ErrorResult("Not such");
+        }
+        catch (Exception ex)
+        {
+            _logger.Error("Database error", ex);
+            return Result.ErrorResult("Database error");
+        }
+    }
 }

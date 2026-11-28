@@ -12,4 +12,5 @@ public interface IStickerPackService
     public Task<Result<StickerPack>> GetStickerPack(GetStickerPackRequest request);
     public Task<Result<StickerPackDTO>> GetStickerPackAsync(GetStickerPackRequest request);
     public Task<Result<StickerPack>> CreateStickerPack(CreateStickerPackRequest request, Guid userId);
+    public Task<Result> Any(long id);
 }
