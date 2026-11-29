@@ -18,7 +18,7 @@ public class UserController(IUserService userService) : ControllerBase
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
             );
     }
 }

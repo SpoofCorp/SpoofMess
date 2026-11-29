@@ -21,7 +21,7 @@ public class ChatUserRuleService(ILoggerService loggerService, IChatService chat
             Result<ChatWithOwner> requester = await _chatService.GetChatWithOwner(requesterId, request.ChatId);
             if (!requester) return Result.From(requester);
 
-            Result<ChatUser>? chatUserResult = await _chatUserService.Get(
+            Result<ChatUser> chatUserResult = await _chatUserService.Get(
                     new(
                         request.ChatId,
                         request.UserId

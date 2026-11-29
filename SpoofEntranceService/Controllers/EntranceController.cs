@@ -22,7 +22,7 @@ public class EntranceController(IUserEntryService userEntryService, ITokenServic
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
             );
     }
 
@@ -34,7 +34,7 @@ public class EntranceController(IUserEntryService userEntryService, ITokenServic
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
             );
     }
 
@@ -54,7 +54,7 @@ public class EntranceController(IUserEntryService userEntryService, ITokenServic
             result.StatusCode,
             result 
                 ? result.Body 
-                : result.Error
+                : result.Message
             );
     }
 }

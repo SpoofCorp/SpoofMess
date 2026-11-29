@@ -25,9 +25,7 @@ public class ChatUserController(
         Result result = await _chatUserService.Add(request, userId);
         return StatusCode(
             result.StatusCode,
-            result 
-                ? result.Message
-                : result.Error
+            result.Message
                 );
     }
 
@@ -39,9 +37,7 @@ public class ChatUserController(
         Result result = await _chatUserService.Join(request, userId);
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
+            result.Message
                 );
     }
 
@@ -58,7 +54,7 @@ public class ChatUserController(
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
                 );
     }
     [HttpGet("getChatMembers")]
@@ -71,7 +67,7 @@ public class ChatUserController(
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
                 );
     }
 }

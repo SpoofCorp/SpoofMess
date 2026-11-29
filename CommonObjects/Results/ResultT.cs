@@ -2,27 +2,21 @@
 
 namespace CommonObjects.Results;
 
-public record class Result<T>
+public readonly record struct Result<T>
     (
+        int StatusCode,
         bool Success,
-        string? Message,
-        string? Error,
-        int StatusCode = 200,
+        string? Message = null,
         T? Body = default
-    ) : BaseResult(
-        Success,
-        Message,
-        Error,
-        StatusCode
-    ), IDisposable, IAsyncDisposable
+    ) : IBaseResult, IDisposable, IAsyncDisposable
 {
-    private static Result<T> GetResult(bool success = true, string? message = null, string? error = null, int statusCode = 200, T? body = default) =>
+
+    private static Result<T> GetResult(string? message = null, int statusCode = 200, T? body = default) =>
      new(
-         success,
-         message,
-         error,
-         statusCode,
-         body
+        statusCode,
+        statusCode is >= 200 and < 300,
+        message,
+        body
      );
 
     [Obsolete("Используйте специализированные методы.")]
@@ -30,7 +24,7 @@ public record class Result<T>
     public static Result<T> SuccessResult(T? body, string? message = "OK", int statusCode = 200) =>
         body is null 
         ? throw new NullReferenceException("Body can't be empty if statusCode success. Use Result if you don't need send body with response") 
-        : GetResult(success: true, message: message, statusCode: statusCode, body: body);
+        : GetResult(message: message, statusCode: statusCode, body: body);
 
 #pragma warning disable CS0618
     public static Result<T> OkResult(T body) =>
@@ -48,7 +42,7 @@ public record class Result<T>
         ErrorResult(error, 400);
 
     public static Result<T> ErrorResult(string error, int statusCode = 500) =>
-        GetResult(success: false, error: error, statusCode: statusCode);
+        GetResult(message: error, statusCode: statusCode);
 
     public static Result<T> UnAuthorized(string error) =>
         ErrorResult(error, 401);
@@ -57,13 +51,13 @@ public record class Result<T>
         ErrorResult(error, 500);
 
     public static Result<T> From(Result result) =>
-        GetResult(success: result, message: result.Message, error: result.Error, statusCode: result.StatusCode);
+        GetResult(message: result.Message, statusCode: result.StatusCode);
 
     public static Result<T> From(Exception ex) =>
-        GetResult(success: false, error: ex.Message, statusCode: 500);
+        GetResult(message: ex.Message, statusCode: 500);
 
     public static Result<T> From<TAnother>(Result<TAnother> result) =>
-        GetResult(success: result, message: result.Message, error: result.Error, statusCode: result.StatusCode);
+        GetResult(message: result.Message, statusCode: result.StatusCode);
 
     public static Result<T> Parse(string? message, T? body, int statusCode)
     {
@@ -83,18 +77,16 @@ public record class Result<T>
     {
         if (Body is IAsyncDisposable asyncDisposable)
             await asyncDisposable.DisposeAsync();
-        GC.SuppressFinalize(this);
     }
 
     public void Dispose()
     {
         if (Body is IDisposable disposable)
             disposable.Dispose();
-        GC.SuppressFinalize(this);
     }
 
     public static implicit operator bool(Result<T> result) => result.Success;
 
     public override string ToString() =>
-        Success ? Body.ToString() ?? Message : Error;
+        (Success ? Body?.ToString() : Message) ?? "";
 }

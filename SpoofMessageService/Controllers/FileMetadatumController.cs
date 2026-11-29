@@ -23,7 +23,7 @@ public class FileMetadatumController(IFileMetadatumService fileMetadatumService)
            result.StatusCode,
            result
                ? result.Body
-               : result.Error
+               : result.Message
            );
     }
 }

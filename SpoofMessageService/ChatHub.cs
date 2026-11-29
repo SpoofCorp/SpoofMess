@@ -75,7 +75,7 @@ public class ChatHub(
 
         Result<MessageDTO> result = await _messageService.SendMessage(request, userId);
         if (!result)
-            throw new ApplicationException(result.Error ?? result.Message);
+            throw new ApplicationException(result.Message);
     }
 
     public async Task DeleteMessage(Guid chatId, Guid messageId)
@@ -92,6 +92,6 @@ public class ChatHub(
         Result<EditMessageResponse> result = await _messageService.EditMessage(request, userId);
 
         if (!result)
-            throw new ApplicationException(result.Error ?? result.Message);
+            throw new ApplicationException(result.Message);
     }
 }

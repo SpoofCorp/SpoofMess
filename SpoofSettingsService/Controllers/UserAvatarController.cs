@@ -23,9 +23,7 @@ public class UserAvatarController(IUserAvatarService userAvatarService) : Contro
         Result result = await _userAvatarService.SetAvatar(request, userId);
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
+            result.Message
                 );
     }
 
@@ -41,7 +39,7 @@ public class UserAvatarController(IUserAvatarService userAvatarService) : Contro
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
                 );
     }
 }

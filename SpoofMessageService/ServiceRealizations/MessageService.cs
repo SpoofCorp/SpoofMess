@@ -244,7 +244,7 @@ public class MessageService(
                     if (!result)
                     {
                         #if DEBUG
-                            _loggerService.Debug($"Error while get metadata: {result.Error ?? result.Message}");
+                            _loggerService.Debug($"Error while get metadata: {result.Message}");
                             _loggerService.Debug($"Input params {userId} {string.Join(", ", attachmentDTO.Token)} {fileId}");
                         #endif
                         tokenSource.Cancel();

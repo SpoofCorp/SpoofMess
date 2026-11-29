@@ -64,7 +64,7 @@ public class ChatUserService(
                 if (rulesResult)
                     await _chatUserPublisherService.Create(newMember, rulesResult.Body!);
                 else
-                    _loggerService.Error($"Can't find rules for: {newMember.Key1}, {newMember.Key2}\n{rulesResult.Error}");
+                    _loggerService.Error($"Can't find rules for: {newMember.Key1}, {newMember.Key2}\n{rulesResult.Message}");
             });
             return Result.OkResult();
         }
@@ -104,7 +104,7 @@ public class ChatUserService(
                 if (rulesResult)
                     await _chatUserPublisherService.Create(newMember, rulesResult.Body!);
                 else
-                    _loggerService.Error($"Can't find rules for: {newMember.Key1}, {newMember.Key2}\n{rulesResult.Error}");
+                    _loggerService.Error($"Can't find rules for: {newMember.Key1}, {newMember.Key2}\n{rulesResult.Message}");
             });
             return Result.OkResult();
         }

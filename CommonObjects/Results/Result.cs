@@ -2,24 +2,17 @@
 
 namespace CommonObjects.Results;
 
-public record class Result(
-        bool Success,
+public readonly record struct Result(
         string? Message,
-        string? Error,
-        int StatusCode = 200
-    ) : BaseResult(
-        Success,
-        Message,
-        Error,
-        StatusCode
-    )
-{
-    private static Result GetResult(bool success = true, string? message = null, string? error = null, int statusCode = 200) =>
+        int StatusCode,
+        bool Success
+    ) : IBaseResult
+{    
+    private static Result GetResult(string? message = null, int statusCode = 200) =>
         new(
-            success,
             message,
-            error,
-            statusCode
+            statusCode,
+            statusCode is >= 200 and <= 300
         );
 
     [Obsolete("Используйте специализированные методы.")]
@@ -51,13 +44,13 @@ public record class Result(
         ErrorResult(error, 500);
 
     public static Result ErrorResult(string error, int statusCode = 500) =>
-        GetResult(success: false, error: error, statusCode: statusCode);
+        GetResult(message: error, statusCode: statusCode);
 
     public static Result From(Exception ex) =>
-        GetResult(success: false, error: ex.Message, statusCode: 500);
+        GetResult(message: ex.Message, statusCode: 500);
 
     public static Result From<T>(Result<T> result) =>
-        GetResult(result, result.Message, result.Error, result.StatusCode);
+        GetResult(result.Message, result.StatusCode);
 
     public static Result Parse(string message, int statusCode)
     {
@@ -77,5 +70,5 @@ public record class Result(
     public static implicit operator bool(Result result) => result.Success;
 
     public override string ToString() =>
-        Success ? Message : Error;
+        Message ?? "";
 }

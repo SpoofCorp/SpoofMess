@@ -23,10 +23,8 @@ public class UserController(IUserService userService) : ControllerBase
         Result result = await _userService.ChangeSettings(request, userId);
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
-                );
+            result.Message
+        );
     }
 
     [HttpDelete("Delete")]
@@ -37,10 +35,8 @@ public class UserController(IUserService userService) : ControllerBase
         Result result = await _userService.Delete(userId);
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
-                );
+            result.Message
+        );
     }
     [HttpGet("info")]
     public async Task<IActionResult> GetInfo(string login)
@@ -52,8 +48,8 @@ public class UserController(IUserService userService) : ControllerBase
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
-                );
+                : result.Message
+        );
 
     }
 }

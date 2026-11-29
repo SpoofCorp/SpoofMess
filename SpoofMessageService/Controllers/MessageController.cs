@@ -22,9 +22,7 @@ public class MessageController(IMessageService messageService) : ControllerBase
         Result<MessageDTO> result = await _messageService.SendMessage(request, userId);
         return StatusCode(
             result.StatusCode,
-            result 
-                ? result.Message
-                : result.Error
+            result.Message
             );
     }
     
@@ -43,7 +41,7 @@ public class MessageController(IMessageService messageService) : ControllerBase
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
             );
     }
 
@@ -62,7 +60,7 @@ public class MessageController(IMessageService messageService) : ControllerBase
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
             );
     }
 
@@ -80,7 +78,7 @@ public class MessageController(IMessageService messageService) : ControllerBase
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
             );
     }
 
@@ -96,9 +94,7 @@ public class MessageController(IMessageService messageService) : ControllerBase
             );
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
+            result.Message
             );
     }
 
@@ -111,7 +107,7 @@ public class MessageController(IMessageService messageService) : ControllerBase
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
             );
     }
 }

@@ -23,9 +23,7 @@ public class SessionController(ISessionService sessionService) : ControllerBase
         Result result = await _sessionService.Exit(request, sessionId);
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
+            result.Message
             );
     }
 
@@ -43,7 +41,7 @@ public class SessionController(ISessionService sessionService) : ControllerBase
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
             );
     }
 
@@ -58,9 +56,7 @@ public class SessionController(ISessionService sessionService) : ControllerBase
             );
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
+            result.Message
             );
     }
 
@@ -75,9 +71,7 @@ public class SessionController(ISessionService sessionService) : ControllerBase
             );
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
+            result.Message
             );
     }
 }

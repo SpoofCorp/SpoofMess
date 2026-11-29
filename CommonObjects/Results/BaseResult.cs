@@ -1,9 +1,8 @@
 ﻿namespace CommonObjects.Results;
 
-public record class BaseResult
-    (
-        bool Success,
-        string? Message,
-        string? Error,
-        int StatusCode = 200
-    );
+public interface IBaseResult
+{
+    public bool Success { get; }
+    public string? Message { get; init; }
+    public int StatusCode { get; }
+}

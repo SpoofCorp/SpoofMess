@@ -24,9 +24,7 @@ public class ChatController(IChatService chatService) : ControllerBase
         Result result = await _chatService.ChangeSettings(request, userId);
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
+            result.Message
                 );
     }
 
@@ -41,7 +39,7 @@ public class ChatController(IChatService chatService) : ControllerBase
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
                 );
     }
 
@@ -56,7 +54,7 @@ public class ChatController(IChatService chatService) : ControllerBase
             result.StatusCode,
             result
                 ? result.Body 
-                : result.Error
+                : result.Message
                 );
     }
 
@@ -69,9 +67,7 @@ public class ChatController(IChatService chatService) : ControllerBase
         Result result = await _chatService.DeleteChat(chatId, userId);
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
+            result.Message
                 );
     }
 }

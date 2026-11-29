@@ -24,7 +24,7 @@ public class FileController(IFileService fileService) : ControllerBase
         Result result = await _fileService.ExistL1(request);
         return StatusCode(result.StatusCode, result
             ? "L1 access granted"
-            : result.Error);
+            : result.Message);
     }
     [HttpPost("full-check")]
     public async Task<IActionResult> CheckL3(FingerprintExistL3 request)
@@ -33,7 +33,7 @@ public class FileController(IFileService fileService) : ControllerBase
         Result<byte[]> result = await _fileService.ExistL3(request, userId);
         return StatusCode(result.StatusCode, result
             ? result.Body
-            : result.Error);
+            : result.Message);
     }
 
     [HttpPost("upload")]
@@ -46,7 +46,7 @@ public class FileController(IFileService fileService) : ControllerBase
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
                 );
     }
 
@@ -74,7 +74,7 @@ public class FileController(IFileService fileService) : ControllerBase
                         result.StatusCode,
                         result
                             ? result.Body
-                            : result.Error
+                            : result.Message
                             );
                 }
             }

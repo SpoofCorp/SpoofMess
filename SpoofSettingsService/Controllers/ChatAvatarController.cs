@@ -23,9 +23,7 @@ public class ChatAvatarController(IChatAvatarService chatAvatarService) : Contro
         Result result = await _chatAvatarService.SetAvatar(request, userId);
         return StatusCode(
             result.StatusCode,
-            result
-                ? result.Message
-                : result.Error
+            result.Message
                 );
     }
 
@@ -40,7 +38,7 @@ public class ChatAvatarController(IChatAvatarService chatAvatarService) : Contro
             result.StatusCode,
             result
                 ? result.Body
-                : result.Error
+                : result.Message
                 );
     }
 }
